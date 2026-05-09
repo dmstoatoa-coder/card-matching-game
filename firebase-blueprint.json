@@ -1,0 +1,35 @@
+{
+  "entities": {
+    "Score": {
+      "title": "Game Score",
+      "description": "Records of player game results for the leaderboard.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the player."
+        },
+        "moves": {
+          "type": "integer",
+          "description": "Total moves made by the player."
+        },
+        "time": {
+          "type": "integer",
+          "description": "Time in seconds taken to complete the game."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the record was created."
+        }
+      },
+      "required": ["name", "moves", "time", "createdAt"]
+    }
+  },
+  "firestore": {
+    "scores/{scoreId}": {
+      "schema": "Score",
+      "description": "Collection of game scores for the leaderboard."
+    }
+  }
+}
